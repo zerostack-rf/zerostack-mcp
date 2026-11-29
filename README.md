@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://smlight.tech/software/zerostack">
-    <img src="https://raw.githubusercontent.com/smlight-tech/zerostack/main/docs/assets/zerostack-hero-banner.png" alt="SMLIGHT ZeroStack — Deterministic Zigbee 3.0 Firmware & RF Diagnostics" width="800">
+    <img src="https://raw.githubusercontent.com/smlight-tech/zerostack/main/docs-site/public/assets/zerostack-hero-banner.png" alt="SMLIGHT ZeroStack — Deterministic Zigbee 3.0 Firmware & RF Diagnostics" width="800">
   </a>
 </p>
 
@@ -9,7 +9,7 @@
 <!-- mcp-name: io.github.zerostack-rf/zerostack-mcp -->
 
 > **Official ZeroStack Overview & Downloads**: [https://smlight.tech/software/zerostack](https://smlight.tech/software/zerostack)
-> **Interactive Web Log Analyzer**: [https://zerostack.smlight.tech/](https://zerostack.smlight.tech/)
+> **Interactive Web Log Analyzer**: [https://zerostack.smlight.tech/analyzer/](https://zerostack.smlight.tech/analyzer/)
 > **Engineering Whitepaper & Benchmarks**: [`WHITEPAPER.md`](https://github.com/smlight-tech/zerostack/blob/main/WHITEPAPER.md) ([Part 1 PDF](https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-1.pdf))
 > **Target Firmware**: ZeroStack **Release Zero**
 

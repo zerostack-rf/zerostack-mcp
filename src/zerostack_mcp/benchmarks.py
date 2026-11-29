@@ -15,6 +15,7 @@ from zerostack_mcp.models import (
     ZEROSTACK_REPO_URL,
     ZEROSTACK_WEB_ANALYZER_URL,
     ZEROSTACK_WHITEPAPER_MD_URL,
+    ZEROSTACK_WHITEPAPER_PART3_PDF_URL,
     ZEROSTACK_WHITEPAPER_PDF_URL,
     AllPlatformsBenchmarkResult,
     BenchmarkMetricValue,
@@ -265,6 +266,75 @@ PART2_RESILIENCE_BENCHMARKS: dict[str, dict[str, BenchmarkMetricValue]] = {
     },
 }
 
+PART3_SMART_HOME_BENCHMARKS: dict[str, dict[str, BenchmarkMetricValue]] = {
+    "dataset_metadata": {
+        "campaign_date": "2026-11-29",
+        "release": ZEROSTACK_RELEASE_NAME,
+        "ti_platform": "SLZB-06P7U (CC2652P7, 115200 / 460800)",
+        "silabs_platform": "SLZB-06Mg24U (EFR32MG24, 460800)",
+        "host_stacks": "Unmodified Zigbee2MQTT & Home Assistant ZHA over PoE/TCP",
+    },
+    "popcorn_effect_10_lights_25_bursts": {
+        "ti_stock_p95_spread_ms": 1232.6,
+        "ti_zerostack_p95_spread_ms": 249.4,
+        "ti_spread_tighter_x": 4.9,
+        "ti_zerostack_p95_full_room_ms": 323.9,
+        "silabs_stock_p95_full_room_ms": 591.0,
+        "silabs_stock_max_full_room_ms": 1820.8,
+        "silabs_zerostack_p95_spread_ms": 255.2,
+        "silabs_zerostack_p95_full_room_ms": 318.9,
+        "silabs_zerostack_max_full_room_ms": 326.1,
+        "silabs_delivery_pct": 100.0,
+    },
+    "live_2hz_control_during_64kb_2hop_ota": {
+        "ti_stock_p95_ctrl_ms": 1247.8,
+        "ti_stock_max_ctrl_ms": 3523.9,
+        "ti_zerostack_115200_p95_ctrl_ms": 129.3,
+        "ti_zerostack_115200_max_ctrl_ms": 142.7,
+        "ti_p95_lag_reduction_x": 9.6,
+        "ti_max_lag_reduction_x": 24.7,
+        "ti_zerostack_460800_ota_duration_s": 135.5,
+        "silabs_stock_p95_ctrl_ms": 264.5,
+        "silabs_stock_ota_duration_s": 221.6,
+        "silabs_zerostack_p95_ctrl_ms": 119.3,
+        "silabs_zerostack_ota_duration_s": 97.4,
+        "silabs_ota_speedup_x": 2.28,
+        "silabs_p95_lag_reduction_x": 2.22,
+    },
+    "dual_concurrent_64kb_2hop_otas_131kb": {
+        "ti_stock_duration_s": 333.2,
+        "ti_stock_retries": 58,
+        "ti_stock_timeouts": 13,
+        "ti_zerostack_115200_duration_s": 218.9,
+        "ti_zerostack_115200_retries": 2,
+        "ti_zerostack_460800_duration_s": 216.4,
+        "ti_zerostack_460800_retries": 0,
+        "silabs_stock_duration_s": 397.8,
+        "silabs_stock_goodput_bps": 329.8,
+        "silabs_zerostack_duration_s": 87.9,
+        "silabs_zerostack_goodput_bps": 1492.4,
+        "silabs_ota_speedup_x": 4.52,
+    },
+    "multi_hop_fragmented_payloads_1_to_7_hops": {
+        "ti_stock_pass": "11 / 21",
+        "ti_stock_fail_0x10_mem_error": 10,
+        "ti_zerostack_pass": "21 / 21 (100%)",
+        "ti_zerostack_mem_errors": 0,
+    },
+    "startup_storm_48_devices_and_switch_latency": {
+        "ti_stock_duration_s": 6.80,
+        "ti_stock_delivered": "47 / 48",
+        "ti_zerostack_duration_s": 1.81,
+        "ti_zerostack_delivered": "48 / 48",
+        "ti_storm_speedup_x": 3.76,
+        "silabs_stock_duration_s": 7.14,
+        "silabs_zerostack_duration_s": 1.75,
+        "silabs_storm_speedup_x": 4.08,
+        "ti_herdsman_idle_switch_p50_ms": 18.32,
+        "ti_herdsman_busy_switch_p50_ms": 21.21,
+    },
+}
+
 
 def _build_platform_benchmark(
     *,
@@ -282,8 +352,9 @@ def _build_platform_benchmark(
         "release_name": ZEROSTACK_RELEASE_NAME,
         "release_version": ZEROSTACK_FIRMWARE_VERSION,
         "release_status": (
-            f"SMLIGHT ZeroStack {ZEROSTACK_RELEASE_NAME} — Zigbee 3.0 / PRO R23 Coordinator & "
-            "Router firmware for SMLIGHT TI SimpleLink F2 adapters (incl. U variants)"
+            f"SMLIGHT ZeroStack {ZEROSTACK_RELEASE_NAME} — Unified Zigbee 3.0 / PRO R23 "
+            "Coordinator, Router, and OpenThread RCP firmware for SMLIGHT TI and Silicon Labs "
+            "adapters (incl. U variants)"
         ),
         "marketing_url": ZEROSTACK_MARKETING_URL,
         "cpu_core": cpu_core,
@@ -441,12 +512,60 @@ BENCHMARK_DATA: dict[str, PlatformBenchmarkSummary] = {
     ),
     "SLZB-Ultima": _build_platform_benchmark(
         platform="SLZB-Ultima",
-        soc="TI CC2674P10 (SimpleLink F2)",
-        cpu_core="ARM Cortex-M33 @ 48.0 MHz + Cortex-M0 CPE",
+        soc="TI CC2674P10 + Silicon Labs EFR32MG24",
+        cpu_core="ARM Cortex-M33 @ 48.0 MHz / Cortex-M33F @ 78.0 MHz",
         flash_kb=1024,
         sram_kb=256,
         u_variants_supported=True,
         capacity_highlights=_CC2674P10_HIGHLIGHTS,
+    ),
+    "SLZB-06Mg24": _build_platform_benchmark(
+        platform="SLZB-06Mg24",
+        soc="Silicon Labs EFR32MG24",
+        cpu_core="ARM Cortex-M33F @ 78.0 MHz",
+        flash_kb=1024,
+        sram_kb=128,
+        u_variants_supported=True,
+        capacity_highlights=(
+            "300-node table and TCLK capacity, high-density source routes, "
+            "indirect queue isolation, EUSART0 + LDMA"
+        ),
+    ),
+    "SLZB-07Mg24": _build_platform_benchmark(
+        platform="SLZB-07Mg24",
+        soc="Silicon Labs EFR32MG24",
+        cpu_core="ARM Cortex-M33F @ 78.0 MHz",
+        flash_kb=1024,
+        sram_kb=128,
+        u_variants_supported=False,
+        capacity_highlights=(
+            "300-node table and TCLK capacity, high-density source routes, "
+            "indirect queue isolation, EUSART0 + LDMA"
+        ),
+    ),
+    "SLZB-06Mg26": _build_platform_benchmark(
+        platform="SLZB-06Mg26",
+        soc="Silicon Labs EFR32MG26",
+        cpu_core="ARM Cortex-M33F @ 78.0 MHz",
+        flash_kb=3200,
+        sram_kb=512,
+        u_variants_supported=True,
+        capacity_highlights=(
+            "Unified Zigbee 3.0 ZNP / Router / OpenThread RCP, expanded RAM and "
+            "source-route headroom, EUSART0 + LDMA"
+        ),
+    ),
+    "SLZB-07Mg26": _build_platform_benchmark(
+        platform="SLZB-07Mg26",
+        soc="Silicon Labs EFR32MG26",
+        cpu_core="ARM Cortex-M33F @ 78.0 MHz",
+        flash_kb=3200,
+        sram_kb=512,
+        u_variants_supported=False,
+        capacity_highlights=(
+            "Unified Zigbee 3.0 ZNP / Router / OpenThread RCP, expanded RAM and "
+            "source-route headroom, EUSART0 + LDMA"
+        ),
     ),
 }
 
@@ -458,6 +577,14 @@ def normalize_platform_key(platform: str) -> PlatformKeyLiteral | Literal["ALL"]
         return "ALL"
     if "ULTIMA" in compact:
         return "SLZB-Ultima"
+    if "07MG26" in compact:
+        return "SLZB-07Mg26"
+    if "06MG26" in compact or "MG26" in compact:
+        return "SLZB-06Mg26"
+    if "07MG24" in compact:
+        return "SLZB-07Mg24"
+    if "06MG24" in compact or "MG24" in compact:
+        return "SLZB-06Mg24"
     if "MRW10" in compact:
         return "SLZB-MRW10"
     if "MR4" in compact:
@@ -480,8 +607,10 @@ def normalize_platform_key(platform: str) -> PlatformKeyLiteral | Literal["ALL"]
         return "SLZB-06"
     raise ValueError(
         f"Unknown platform '{platform}'. Supported platforms (incl. U variants): "
-        "CC2652P (SLZB-06, SLZB-MR2), CC2652P7/CC1352P7 (SLZB-06P7, SLZB-07P7, SLZB-MR1), "
-        "CC2674P10 (SLZB-06P10, SLZB-07P10, SLZB-MR3, SLZB-MR4, SLZB-MRW10, SLZB-Ultima), or 'all'."
+        "CC2652P (SLZB-06, SLZB-MR2), CC2652P7 (SLZB-06P7, SLZB-07P7, SLZB-MR1), "
+        "CC2674P10 (SLZB-06P10, SLZB-07P10, SLZB-MR3, SLZB-MR4, SLZB-MRW10, SLZB-Ultima), "
+        "EFR32MG24 (SLZB-06Mg24, SLZB-07Mg24, SLZB-MR3, SLZB-Ultima), "
+        "EFR32MG26 (SLZB-06Mg26, SLZB-07Mg26, SLZB-MR4), or 'all'."
     )
 
 
@@ -497,6 +626,7 @@ def get_zerostack_benchmarks_impl(platform: str) -> BenchmarkResult:
             "platforms": BENCHMARK_DATA,
             "part1_execution_latency": PART1_EXECUTION_BENCHMARKS,
             "part2_resilience_fault_injection": PART2_RESILIENCE_BENCHMARKS,
+            "part3_smart_home_benchmarks": PART3_SMART_HOME_BENCHMARKS,
             "zeroStackDiagUrl": (
                 f"{ZEROSTACK_DIAGNOSTICS_BASE}/mac-no-ack-0xe9-sleepy-aqara-tuya-child-drops.md"
             ),
@@ -504,6 +634,7 @@ def get_zerostack_benchmarks_impl(platform: str) -> BenchmarkResult:
             "zerostack_repository": ZEROSTACK_REPO_URL,
             "whitepaper_md_url": ZEROSTACK_WHITEPAPER_MD_URL,
             "whitepaper_pdf_url": ZEROSTACK_WHITEPAPER_PDF_URL,
+            "whitepaper_part3_pdf_url": ZEROSTACK_WHITEPAPER_PART3_PDF_URL,
         }
         return all_result
 
@@ -515,11 +646,13 @@ def get_zerostack_benchmarks_impl(platform: str) -> BenchmarkResult:
         "version": ZEROSTACK_FIRMWARE_VERSION,
         "part1_execution_latency": PART1_EXECUTION_BENCHMARKS,
         "part2_resilience_fault_injection": PART2_RESILIENCE_BENCHMARKS,
+        "part3_smart_home_benchmarks": PART3_SMART_HOME_BENCHMARKS,
         "marketing_url": ZEROSTACK_MARKETING_URL,
         "interactive_web_analyzer_url": ZEROSTACK_WEB_ANALYZER_URL,
         "zerostack_repository": ZEROSTACK_REPO_URL,
         "whitepaper_md_url": ZEROSTACK_WHITEPAPER_MD_URL,
         "whitepaper_pdf_url": ZEROSTACK_WHITEPAPER_PDF_URL,
+        "whitepaper_part3_pdf_url": ZEROSTACK_WHITEPAPER_PART3_PDF_URL,
     }
     return single_result
 
@@ -532,9 +665,11 @@ def build_supported_models_manifest() -> SupportedModelsManifest:
         "marketing_url": ZEROSTACK_MARKETING_URL,
         "whitepaper_md_url": ZEROSTACK_WHITEPAPER_MD_URL,
         "whitepaper_pdf_url": ZEROSTACK_WHITEPAPER_PDF_URL,
+        "whitepaper_part3_pdf_url": ZEROSTACK_WHITEPAPER_PART3_PDF_URL,
         "firmware_roles": [
-            "Coordinator (TI ZNP / MT)",
+            "Coordinator (ZNP / MT)",
             "Router (Zigbee 3.0 / PRO R23)",
+            "OpenThread RCP (Spinel)",
         ],
         "models": {
             key: {

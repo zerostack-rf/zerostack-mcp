@@ -86,7 +86,19 @@ def _verify_png_dimensions_and_clean_metadata(
 
 
 def test_repository_files_and_synced_catalogs() -> None:
-    skip_dirs = {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        "node_modules",
+        "dist",
+        ".astro",
+        ".cache",
+        "pagefind",
+    }
     legacy_semver = "0.9.9-beta" + "1"
     legacy_badge_semver = "0.9.9--beta" + "1"
     raw_latex_re = re.compile(r"\$(?:O\(|\\Delta|\\cdot|\\times|D\s*=|k\s*=)")
@@ -118,14 +130,15 @@ def test_repository_files_and_synced_catalogs() -> None:
             REPO_ROOT / "src" / "zerostack_mcp" / "data" / "diagnosticsCatalog.json"
         ).read_bytes()
         diag_cat = (sibling_repo / "diagnostics" / "diagnosticsCatalog.json").read_bytes()
-        docs_cat = (sibling_repo / "docs" / "diagnosticsCatalog.json").read_bytes()
+        docs_dir = sibling_repo / "docs-site" / "public"
+        docs_cat = (docs_dir / "diagnosticsCatalog.json").read_bytes()
         assert mcp_cat == diag_cat == docs_cat
 
         assert (sibling_repo / "LICENSE").is_file()
         assert (sibling_repo / "NOTICE").is_file()
         assert (sibling_repo / "FIRMWARE_LICENSE.md").is_file()
 
-        index_html = (sibling_repo / "docs" / "index.html").read_text(encoding="utf-8")
+        index_html = (docs_dir / "analyzer" / "index.html").read_text(encoding="utf-8")
         parsed_cat = json.loads(mcp_cat.decode("utf-8"))
         assert (
             parsed_cat["signatures"]["ZNP_WARM_RESET_SYS_PING_TIMEOUT"]["zeroStackFix"]
@@ -143,16 +156,15 @@ def test_repository_files_and_synced_catalogs() -> None:
 
         hero_url = (
             "https://raw.githubusercontent.com/smlight-tech/zerostack/main/"
-            "docs/assets/zerostack-hero-banner.png"
+            "docs-site/public/assets/zerostack-hero-banner.png"
         )
         sibling_readme = (sibling_repo / "README.md").read_text(encoding="utf-8")
         assert hero_url in (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-        assert "docs/assets/zerostack-hero-banner.svg" in sibling_readme
+        assert "docs-site/public/assets/zerostack-hero-banner.svg" in sibling_readme
         assert "WHITEPAPER.md" in sibling_readme
         assert "SLZB-Ultima" in sibling_readme
         assert "SLZB-06P7v1" not in sibling_readme
 
-        docs_dir = sibling_repo / "docs"
         _verify_png_dimensions_and_clean_metadata(docs_dir / "apple-touch-icon.png", (180, 180))
         _verify_png_dimensions_and_clean_metadata(docs_dir / "icon-192.png", (192, 192))
         _verify_png_dimensions_and_clean_metadata(docs_dir / "icon-512.png", (512, 512))
@@ -228,7 +240,7 @@ def test_server_json_validates_against_2025_12_11_schema_and_packaging() -> None
     assert __version__ == expected_pypi_ver
     assert MCP_SERVER_VERSION == expected_pypi_ver
     assert mcp.version == expected_pypi_ver
-    assert ZEROSTACK_FIRMWARE_VERSION == "Release Zero"
+    assert ZEROSTACK_FIRMWARE_VERSION == "v1.0.0"
     assert server_manifest["version"] == pyproject["project"]["version"]
     assert server_manifest["packages"][0]["version"] == pyproject["project"]["version"]
     pkg = server_manifest["packages"][0]
@@ -247,7 +259,7 @@ def test_server_json_validates_against_2025_12_11_schema_and_packaging() -> None
     assert not (REPO_ROOT / "smithery.yaml").exists()
     assert (REPO_ROOT / "llms.txt").is_file()
     llms_txt = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
-    assert "> Firmware Catalog: ZeroStack Release Zero" in llms_txt
+    assert "> Firmware Catalog: ZeroStack v1.0.0" in llms_txt
     assert "WHITEPAPER.md" in llms_txt
 
     ci_yml = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
@@ -944,6 +956,10 @@ def test_get_zerostack_benchmarks_all_f2_models_and_deduplication() -> None:
         "SLZB-MR4",
         "SLZB-MRW10",
         "SLZB-Ultima",
+        "SLZB-06Mg24",
+        "SLZB-07Mg24",
+        "SLZB-06Mg26",
+        "SLZB-07Mg26",
     )
     for model in expected_models:
         bench = get_zerostack_benchmarks(model)
@@ -954,6 +970,9 @@ def test_get_zerostack_benchmarks_all_f2_models_and_deduplication() -> None:
         assert bench["marketing_url"] == ZEROSTACK_MARKETING_URL
         assert "part1_execution_latency" in bench
         assert "part2_resilience_fault_injection" in bench
+        assert "part3_smart_home_benchmarks" in bench
+        part3 = bench["part3_smart_home_benchmarks"]
+        assert part3["dataset_metadata"]["campaign_date"] == "2026-11-29"
         assert bench["tclk_miss_speedup_x"] == 4559.0
         assert bench["nwk_encrypt_speedup_x"] == 134.4
         assert bench["nwk_decrypt_speedup_x"] == 139.2
@@ -1030,8 +1049,8 @@ def test_mcp_resources_bounded_prompt_and_cli_defaults(monkeypatch: pytest.Monke
 
     models_json = json.loads(resource_supported_models())
     assert models_json["release"] == ZEROSTACK_RELEASE_NAME
-    assert len(models_json["models"]) == 11
-    assert "OpenThread RCP" not in json.dumps(models_json)
+    assert len(models_json["models"]) == 15
+    assert "OpenThread RCP (Spinel)" in models_json["firmware_roles"]
 
     catalog_json = json.loads(resource_diagnostics_catalog())
     assert "signatures" in catalog_json
@@ -1199,4 +1218,5 @@ def test_backup_not_commissioned_and_channel_mask_mismatch() -> None:
     )
     assert res_mask["status"] == "fault_signatures_detected"
     assert res_mask["matches"][0]["signature_id"] == "CHANNEL_MASK_RESTORE_MISMATCH"
-    assert "zs-herdsman >= v0.1.2" in res_mask["matches"][0]["immediateMitigation"]
+    mitigation = res_mask["matches"][0]["immediateMitigation"]
+    assert "mismatches the single configured channel" in mitigation

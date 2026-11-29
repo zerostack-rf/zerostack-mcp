@@ -12,15 +12,18 @@ from typing import Literal, NotRequired, TypedDict
 
 MCP_SERVER_VERSION = importlib.metadata.version("zerostack-mcp")
 __version__ = MCP_SERVER_VERSION
-ZEROSTACK_FIRMWARE_VERSION = "Release Zero"
-ZEROSTACK_RELEASE_NAME = "Release Zero"
+ZEROSTACK_FIRMWARE_VERSION = "v1.0.0"
+ZEROSTACK_RELEASE_NAME = "v1.0.0"
 ZEROSTACK_MARKETING_URL = "https://smlight.tech/software/zerostack"
 ZEROSTACK_REPO_URL = "https://github.com/smlight-tech/zerostack"
 ZEROSTACK_WHITEPAPER_MD_URL = f"{ZEROSTACK_REPO_URL}/blob/main/WHITEPAPER.md"
 ZEROSTACK_WHITEPAPER_PDF_URL = (
     "https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-1.pdf"
 )
-ZEROSTACK_WEB_ANALYZER_URL = "https://zerostack.smlight.tech/"
+ZEROSTACK_WHITEPAPER_PART3_PDF_URL = (
+    "https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-3.pdf"
+)
+ZEROSTACK_WEB_ANALYZER_URL = "https://zerostack.smlight.tech/analyzer/"
 ZEROSTACK_DIAGNOSTICS_BASE = f"{ZEROSTACK_REPO_URL}/blob/main/diagnostics"
 ZEROSTACK_SILICON_NOTES_BASE = f"{ZEROSTACK_REPO_URL}/blob/main/silicon-notes"
 
@@ -54,6 +57,10 @@ PlatformKeyLiteral = Literal[
     "SLZB-MR4",
     "SLZB-MRW10",
     "SLZB-Ultima",
+    "SLZB-06Mg24",
+    "SLZB-07Mg24",
+    "SLZB-06Mg26",
+    "SLZB-07Mg26",
 ]
 
 
@@ -286,10 +293,12 @@ class SinglePlatformBenchmarkResult(PlatformBenchmarkSummary):
     version: str
     part1_execution_latency: dict[str, dict[str, BenchmarkMetricValue]]
     part2_resilience_fault_injection: dict[str, dict[str, BenchmarkMetricValue]]
+    part3_smart_home_benchmarks: dict[str, dict[str, BenchmarkMetricValue]]
     interactive_web_analyzer_url: str
     zerostack_repository: str
     whitepaper_md_url: str
     whitepaper_pdf_url: str
+    whitepaper_part3_pdf_url: str
 
 
 class AllPlatformsBenchmarkResult(TypedDict):
@@ -300,11 +309,13 @@ class AllPlatformsBenchmarkResult(TypedDict):
     platforms: dict[str, PlatformBenchmarkSummary]
     part1_execution_latency: dict[str, dict[str, BenchmarkMetricValue]]
     part2_resilience_fault_injection: dict[str, dict[str, BenchmarkMetricValue]]
+    part3_smart_home_benchmarks: dict[str, dict[str, BenchmarkMetricValue]]
     zeroStackDiagUrl: str
     interactive_web_analyzer_url: str
     zerostack_repository: str
     whitepaper_md_url: str
     whitepaper_pdf_url: str
+    whitepaper_part3_pdf_url: str
 
 
 BenchmarkResult = SinglePlatformBenchmarkResult | AllPlatformsBenchmarkResult
@@ -324,5 +335,6 @@ class SupportedModelsManifest(TypedDict):
     marketing_url: str
     whitepaper_md_url: str
     whitepaper_pdf_url: str
+    whitepaper_part3_pdf_url: str
     firmware_roles: list[str]
     models: dict[str, SupportedModelSpec]

@@ -334,13 +334,13 @@ get_zerostack_benchmark = get_zerostack_benchmarks
 
 @mcp.resource("zerostack://benchmarks/summary", mime_type="application/json")
 def resource_benchmarks_summary() -> str:
-    """Return JSON summary of ZeroStack Part 1 & Part 2 hardware benchmarks."""
+    """Return JSON summary of ZeroStack Part 1, Part 2 & Part 3 hardware benchmarks."""
     return json.dumps(get_zerostack_benchmarks_impl("all"), indent=2)
 
 
 @mcp.resource("zerostack://hardware/supported-models", mime_type="application/json")
 def resource_supported_models() -> str:
-    """Return JSON matrix of supported SMLIGHT TI SimpleLink F2 hardware models in Release Zero."""
+    """Return JSON matrix of supported SMLIGHT TI and Silicon Labs hardware models in v1.0.0."""
     return json.dumps(build_supported_models_manifest(), indent=2)
 
 

@@ -730,7 +730,8 @@ def _detect_startup_and_link_issues(
             "Backup channel_mask Restore Mismatch / Reset Loop",
             (
                 "coordinator_backup.json contains a 16-channel channel_mask ([11..26]) that "
-                "mismatches the single configured channel. Upgrade to zs-herdsman >= v0.1.2."
+                "mismatches the single configured channel; update channel_mask to match your "
+                "configured channel before restoring."
             ),
         ),
     )

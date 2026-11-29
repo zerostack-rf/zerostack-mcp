@@ -4,7 +4,7 @@
   "marketingUrl": "https://smlight.tech/software/zerostack",
   "repositoryUrl": "https://github.com/smlight-tech/zerostack",
   "diagnosticsBaseUrl": "https://github.com/smlight-tech/zerostack/blob/main/diagnostics",
-  "webAnalyzerUrl": "https://zerostack.smlight.tech/",
+  "webAnalyzerUrl": "https://zerostack.smlight.tech/analyzer/",
   "signatures": {
     "ZNP_WARM_RESET_SYS_PING_TIMEOUT": {
       "id": "ZNP_WARM_RESET_SYS_PING_TIMEOUT",
