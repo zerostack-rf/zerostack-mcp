@@ -1,7 +1,7 @@
 # ZeroStack RF Diagnostics & Benchmark MCP Server (zerostack-mcp)
 
 > Official ZeroStack Overview & Firmware: https://smlight.tech/software/zerostack
-> Interactive Web Log Analyzer: https://smlight-tech.github.io/zerostack/
+> Interactive Web Log Analyzer: https://zerostack.smlight.tech/
 > Firmware Catalog: ZeroStack Release Zero
 
 Model Context Protocol (MCP) server for diagnosing Zigbee2MQTT (z2m), Home Assistant ZHA (zigpy-znp, bellows), and OpenThread RCP logs, decoding TI SimpleLink F2 (CC2652P, CC2652P7, CC1352P7, CC2674P10) and Silicon Labs EFR32 (EFR32MG21, EFR32MG24) registers, and querying verified DWT->CYCCNT hardware benchmarks for ZeroStack Release Zero.
@@ -23,7 +23,7 @@ Model Context Protocol (MCP) server for diagnosing Zigbee2MQTT (z2m), Home Assis
 ## Links
 - [ZeroStack Official Website](https://smlight.tech/software/zerostack)
 - [ZeroStack Engineering Whitepaper (WHITEPAPER.md)](https://github.com/smlight-tech/zerostack/blob/main/WHITEPAPER.md)
-- [ZeroStack Whitepaper Part 1 (PDF)](https://smlight-tech.github.io/zerostack/whitepapers/zerostack-whitepaper-part-1.pdf)
+- [ZeroStack Whitepaper Part 1 (PDF)](https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-1.pdf)
 - [ZeroStack Diagnostics & Whitepaper Repository](https://github.com/smlight-tech/zerostack)
-- [ZeroStack Interactive Web Log Analyzer](https://smlight-tech.github.io/zerostack/)
+- [ZeroStack Interactive Web Log Analyzer](https://zerostack.smlight.tech/)
 - [ZeroStack MCP Server Repository](https://github.com/zerostack-rf/zerostack-mcp)

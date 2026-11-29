@@ -9,8 +9,8 @@
 <!-- mcp-name: io.github.zerostack-rf/zerostack-mcp -->
 
 > **Official ZeroStack Overview & Downloads**: [https://smlight.tech/software/zerostack](https://smlight.tech/software/zerostack)
-> **Interactive Web Log Analyzer**: [https://smlight-tech.github.io/zerostack/](https://smlight-tech.github.io/zerostack/)
-> **Engineering Whitepaper & Benchmarks**: [`WHITEPAPER.md`](https://github.com/smlight-tech/zerostack/blob/main/WHITEPAPER.md) ([Part 1 PDF](https://smlight-tech.github.io/zerostack/whitepapers/zerostack-whitepaper-part-1.pdf))
+> **Interactive Web Log Analyzer**: [https://zerostack.smlight.tech/](https://zerostack.smlight.tech/)
+> **Engineering Whitepaper & Benchmarks**: [`WHITEPAPER.md`](https://github.com/smlight-tech/zerostack/blob/main/WHITEPAPER.md) ([Part 1 PDF](https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-1.pdf))
 > **Target Firmware**: ZeroStack **Release Zero**
 
 `zerostack-mcp` is an open-source **Model Context Protocol (MCP)** server that gives AI coding assistants and home-automation troubleshooting agents (Claude Desktop, Cursor, Windsurf, Cline, OpenAI Agents, Home Assistant AI agents) deterministic tools to:

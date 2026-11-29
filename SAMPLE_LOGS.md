@@ -1,6 +1,6 @@
 # Sample Zigbee2MQTT & ZHA Crash Logs for AI Diagnostic Testing
 
-Use these realistic Zigbee2MQTT (`z2m`) and Home Assistant ZHA logs to test the **ZeroStack RF Diagnostics MCP Server (`zerostack-mcp`)** (`https://github.com/zerostack-rf/zerostack-mcp`) or the **ZeroStack Interactive Web Log Analyzer** (`https://smlight-tech.github.io/zerostack/`).
+Use these realistic Zigbee2MQTT (`z2m`) and Home Assistant ZHA logs to test the **ZeroStack RF Diagnostics MCP Server (`zerostack-mcp`)** (`https://github.com/zerostack-rf/zerostack-mcp`) or the **ZeroStack Interactive Web Log Analyzer** (`https://zerostack.smlight.tech/`).
 
 > **ZeroStack Official Overview & Firmware (`Release Zero`)**: [https://smlight.tech/software/zerostack](https://smlight.tech/software/zerostack)
 

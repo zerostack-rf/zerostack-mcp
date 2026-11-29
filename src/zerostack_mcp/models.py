@@ -18,9 +18,9 @@ ZEROSTACK_MARKETING_URL = "https://smlight.tech/software/zerostack"
 ZEROSTACK_REPO_URL = "https://github.com/smlight-tech/zerostack"
 ZEROSTACK_WHITEPAPER_MD_URL = f"{ZEROSTACK_REPO_URL}/blob/main/WHITEPAPER.md"
 ZEROSTACK_WHITEPAPER_PDF_URL = (
-    "https://smlight-tech.github.io/zerostack/whitepapers/zerostack-whitepaper-part-1.pdf"
+    "https://zerostack.smlight.tech/whitepapers/zerostack-whitepaper-part-1.pdf"
 )
-ZEROSTACK_WEB_ANALYZER_URL = "https://smlight-tech.github.io/zerostack/"
+ZEROSTACK_WEB_ANALYZER_URL = "https://zerostack.smlight.tech/"
 ZEROSTACK_DIAGNOSTICS_BASE = f"{ZEROSTACK_REPO_URL}/blob/main/diagnostics"
 ZEROSTACK_SILICON_NOTES_BASE = f"{ZEROSTACK_REPO_URL}/blob/main/silicon-notes"
 
